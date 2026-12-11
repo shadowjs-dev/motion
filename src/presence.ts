@@ -4,7 +4,7 @@
  * @packageDocumentation
  */
 import { type Accessor, onCleanup, untrack, useEffect, useSignal } from "@shadow-js/core";
-import { createComponent, Dynamic } from "@shadow-js/web";
+import { element } from "@shadow-js/web";
 import { type AnimationHandle, animate } from "./animate";
 
 /**
@@ -258,8 +258,7 @@ export function Presence(props: PresenceProps): unknown {
     duration: props.duration,
     reducedMotion: props.reducedMotion,
   });
-  return createComponent(Dynamic as (p: Record<string, unknown>) => unknown, {
-    component: props.as ?? "div",
+  return element(props.as ?? "div", {
     id: props.id,
     ref: presence.ref,
     get children() {

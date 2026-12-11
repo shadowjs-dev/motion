@@ -4,7 +4,7 @@
  * state instead of animating.
  * @packageDocumentation
  */
-import { type Accessor, onMount, useSignal } from "@shadow-js/core";
+import { type Accessor, useEffect, useSignal } from "@shadow-js/core";
 import { isHydrating } from "@shadow-js/core/extend";
 
 const QUERY = "(prefers-reduced-motion: reduce)";
@@ -58,7 +58,7 @@ export function useReducedMotion(): Accessor<boolean> {
   // start from the same value, or markup that branches on it would not match; `onMount` below then
   // takes the real preference.
   const [reduced, setReduced] = useSignal(isHydrating() ? false : prefersReducedMotionNow());
-  onMount(() => {
+  useEffect(() => {
     if (typeof matchMedia !== "function") return undefined;
     const query = matchMedia(QUERY);
     const update = (): void => {

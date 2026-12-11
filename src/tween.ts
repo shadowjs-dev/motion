@@ -5,7 +5,7 @@
  */
 import { type Accessor, onCleanup, untrack, useEffect, useSignal } from "@shadow-js/core";
 import { frameClock, type MotionClock } from "./clock";
-import { type Easing, easings } from "./easing";
+import { defaultEaseOut, type Easing } from "./easing";
 import { useReducedMotion } from "./reduced-motion";
 
 /**
@@ -82,7 +82,7 @@ export function useTween(source: Accessor<number>, options: TweenOptions = {}): 
   const clock = options.clock ?? frameClock;
   const reduced = options.reducedMotion ?? useReducedMotion();
   const duration = options.duration ?? 300;
-  const ease = options.ease ?? easings.easeOut;
+  const ease = options.ease ?? defaultEaseOut;
   const [value, setValue] = useSignal(untrack(source));
   let handle: unknown;
   const stop = (): void => {

@@ -87,12 +87,12 @@ export const frameClock: MotionClock = {
   request: (callback) =>
     typeof requestAnimationFrame === "function"
       ? requestAnimationFrame(callback)
-      : globalThis.setTimeout(() => callback(frameClock.now()), 16),
+      : setTimeout(() => callback(frameClock.now()), 16),
   cancel: (handle) => {
     if (typeof cancelAnimationFrame === "function" && typeof handle === "number") {
       cancelAnimationFrame(handle);
     } else {
-      globalThis.clearTimeout(handle as ReturnType<typeof setTimeout>);
+      clearTimeout(handle as ReturnType<typeof setTimeout>);
     }
   },
 };

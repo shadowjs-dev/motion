@@ -24,6 +24,9 @@
  */
 export type Easing = (progress: number) => number;
 
+/** Cubic ease-out, also the default easing of {@link useTween}. @internal */
+export const defaultEaseOut: Easing = (progress) => 1 - (1 - progress) ** 3;
+
 /**
  * The built-in easings by name: `linear` and the cubic `easeIn`, `easeOut` and `easeInOut`. Each
  * returns `0` at progress `0` and `1` at progress `1`. `easeOut` is the default of
@@ -44,7 +47,7 @@ export const easings = {
   /** Constant speed: returns the progress unchanged. */
   linear: ((progress: number): number => progress) as Easing,
   /** Starts quickly and slows at the end (cubic): `1 - (1 - p) ** 3`. */
-  easeOut: ((progress: number): number => 1 - (1 - progress) ** 3) as Easing,
+  easeOut: defaultEaseOut as Easing,
   /** Starts slowly and speeds up (cubic): `p ** 3`. */
   easeIn: ((progress: number): number => progress ** 3) as Easing,
   /** Slow at both ends and fastest in the middle (cubic); `0.5` at the midpoint. */

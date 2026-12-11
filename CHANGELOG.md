@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0
+
+### Changed
+
+- `<Presence>` renders via `element` instead of `Dynamic`, shrinking the `motion-presence` bundle by 22.8% (12,809 B to 9,887 B gzip), alongside tighter clock, easing, tween, and reduced-motion internals.
+
 ## 1.2.0
 
 ### Fixed
