@@ -179,6 +179,15 @@ export function createShared(options: SharedOptions = {}): Shared {
     rects.set(id, to);
   };
 
+  /** Forgets the ids that left too long ago to be continued. The oldest come first. */
+  const forget = (): void => {
+    for (const [id, left] of gone) {
+      if (now() - left <= window_) return;
+      gone.delete(id);
+      if (!live.has(id)) rects.delete(id);
+    }
+  };
+
   return {
     ref(id) {
       let mine: Element | undefined;
@@ -194,6 +203,8 @@ export function createShared(options: SharedOptions = {}): Shared {
         if (set.size === 0) live.delete(id);
         running.get(old)?.cancel();
         running.delete(old);
+        gone.delete(id);
+        forget();
         gone.set(id, now());
         if (live.size === 0) unlisten();
       };

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.0
+
+### Fixed
+
+- `createShared` forgets an id once it left too long ago to be continued. It kept every id and its last box.
+
 ## 1.3.0
 
 ### Changed

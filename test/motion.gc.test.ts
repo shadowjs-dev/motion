@@ -1,6 +1,6 @@
 import { createRoot, flushSync, useSignal } from "@shadow-js/core";
 import { describe, expect, it } from "vitest";
-import { animate, usePresence, useSpring, useTween } from "../src/index";
+import { animate, createShared, usePresence, useSpring, useTween } from "../src/index";
 import { fakeElement } from "./support/fake-element";
 import { type ManualClock, manualClock } from "./support/manual-clock";
 
@@ -81,5 +81,34 @@ describe("motion memory", () => {
     const released = await collectUntil(gc, refs, refs.length);
     expect(released).toBe(refs.length);
     expect(keptRef.deref()).toBe(kept);
+  });
+});
+
+/** Puts a shared element in place and takes it away again; returns the box that was measured last. */
+async function shareOnce(
+  shared: ReturnType<typeof createShared>,
+  id: string,
+): Promise<WeakRef<object>> {
+  const box = { left: 0, top: 0, width: 10, height: 10 };
+  const element = {
+    isConnected: true,
+    getBoundingClientRect: () => box,
+  } as unknown as Element;
+  const release = shared.ref(id)(element);
+  await Promise.resolve();
+  release?.();
+  return new WeakRef(box);
+}
+
+describe("createShared", () => {
+  it("[MOT-AUD-01] forgets the box of an id that left longer ago than the window", async () => {
+    const gc = exposedGc();
+    const shared = createShared({ window: -1, reducedMotion: () => true });
+    const refs: WeakRef<object>[] = [];
+    for (let i = 0; i < 100; i += 1) refs.push(await shareOnce(shared, `row-${i}`));
+    // The last one goes when another leaves.
+    await shareOnce(shared, "last");
+    expect(await collectUntil(gc, refs, refs.length)).toBe(refs.length);
+    shared.dispose();
   });
 });
